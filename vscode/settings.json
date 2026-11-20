@@ -2,6 +2,31 @@
   "telemetry.telemetryLevel": "off",
   "telemetry.enableTelemetry": false,
 
+  // VSCode Server: Prefer the workspace host for remote extensions that support it.
+  "remote.extensionKind": {
+    "shardulm94.trailing-spaces": ["workspace"],
+    "dunstontc.viml": ["workspace", "ui"],
+    "timonwong.shellcheck": ["workspace"],
+    "hnw.vscode-auto-open-markdown-preview": ["workspace"],
+    "dotjoshjohnson.xml": ["workspace"],
+    "ionutvmi.reg": ["workspace"],
+    "ebicochineal.add-contextmenu-toggle-comment": ["workspace"],
+    "streetsidesoftware.code-spell-checker": ["workspace"],
+    "EthanSK.restore-terminals": ["workspace"],
+    "ms-vscode.powershell": ["workspace"],
+    "soulcode.vscode-unwanted-extensions": ["workspace"],
+    "richie5um2.vscode-sort-json": ["workspace"],
+    "foxundermoon.shell-format": ["workspace"],
+    "sysoev.vscode-open-in-github": ["workspace"],
+    "Thinker.data-size-count": ["workspace"],
+    "pdconsec.vscode-print": ["workspace"],
+    "gebhard.git-fixup": ["workspace"],
+    "maxeonyx.better-replace-on-save": ["workspace"],
+    "nortakales.date-hover-preview": ["workspace"],
+    "zeithaste.cursorCharCode": ["workspace"],
+    "tomoki1207.pdf": ["ui"]
+  },
+
   "terminal.integrated.rendererType": "experimentalWebgl",
   "terminal.integrated.enablePersistentSessions": false,
   "restoreTerminals.keepExistingTerminalsOpen": true,

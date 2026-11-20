@@ -1,4 +1,6 @@
 {
+  // See settings.json for remote.extensionKind
+  // -- that defines extensions for VS Code server
   "recommendations": [
       "shardulm94.trailing-spaces",
       "dunstontc.viml",
@@ -18,7 +20,7 @@
       "pdconsec.vscode-print",
       "gebhard.git-fixup",
       "maxeonyx.better-replace-on-save",
-      "nortakales.vscode-date-hover-preview",
+      "nortakales.date-hover-preview",
       "zeithaste.cursorCharCode",
       "tomoki1207.pdf"
   ]
