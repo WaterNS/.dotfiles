@@ -269,6 +269,38 @@ EOF
     fi
   ) || return 1
 
+  # Optional Local Network exceptions (macOS 15.5+). These replace existing exceptions
+  # and allow ALL apps to reach private, link-local and CGNAT IPv4 addresses after restart.
+  # https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy
+  # sudo defaults write com.apple.network.local-network AllowedEthernetLocalNetworkAddresses -array \
+  #   "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "169.254.0.0/16" "100.64.0.0/10"
+  # sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddresses -array \
+  #   "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "169.254.0.0/16" "100.64.0.0/10"
+
   killall cfprefsd #flush the preferences daemon so the pane refreshes immediately
+
+  # Offer Local Network setup once during a local, interactive init. Skip -u and -r.
+  if [ -z "${INITSCRIPTARGS:-}" ] && [ -z "${SSH_CONNECTION:-}${SSH_TTY:-}" ] && [ -t 0 ] && [ -t 1 ]; then
+    (
+      marker="${HOMEREPO:-$HOME/.dotfiles}/opt/localNetworkPrompted"
+      [ ! -f "$marker" ] || exit 0
+      [ "$(stat -f %u /dev/console)" = "$(id -u)" ] || exit 0
+      version=$(sw_vers -productVersion) || exit 0
+      [ "${version%%.*}" -ge 15 ] || exit 0
+
+      choice=$(osascript <<'APPLESCRIPT'
+set instructions to "In System Settings → Privacy & Security → Local Network, enable Terminal, Firefox, and Firefox Developer Edition."
+set instructions to instructions & return & return & "On macOS 27.2 or later, use + to add missing apps. On earlier versions, try connecting to a local device from each app first."
+display dialog instructions with title "Local Network access" buttons {"Skip", "Open Settings"} default button "Open Settings"
+return button returned of result
+APPLESCRIPT
+      ) || exit 1
+      if [ "$choice" = "Open Settings" ]; then
+        open 'x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension' || exit 1
+      fi
+      mkdir -p "${marker%/*}" && touch "$marker"
+    ) || printf '%s\n' 'Local Network reminder incomplete. It will retry on the next manual init.' >&2
+  fi
+
   echo "** Darwin Init Done ** Note that some of these changes require a logout/restart to take effect."
 fi
